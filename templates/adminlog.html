@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto;">
+    <h2 style="text-align: center; color: var(--primary);">Admin Login</h2>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Access the administrative dashboard</p>
+    
+    <form action="/adminlogin" method="POST">
+        <div class="form-group">
+            <label for="uname">Username</label>
+            <input type="text" id="uname" name="uname" required placeholder="Enter admin username">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required placeholder="Enter admin password">
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%;">Login</button>
+    </form>
+</div>
+{% endblock %}

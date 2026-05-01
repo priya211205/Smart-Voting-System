@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 2rem;">Admin Dashboard</h2>
+    
+    <div class="grid">
+        <a href="/addpooling" class="candidate-card" style="text-decoration: none; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--text);">Add Polling Officer</h3>
+            <p>Register a new polling officer</p>
+        </a>
+        
+        <a href="/adddate" class="candidate-card" style="text-decoration: none; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--text);">Set Election Date</h3>
+            <p>Schedule a new election</p>
+        </a>
+        
+        <a href="/result" class="candidate-card" style="text-decoration: none; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--text);">View Results</h3>
+            <p>See current election standings</p>
+        </a>
+    </div>
+
+    <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Scheduled Elections</h3>
+    {% if data %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Election Name</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for edate in data %}
+                <tr>
+                    <td>{{ edate[0] }}</td>
+                    <td>{{ edate[1] }}</td>
+                    <td>{{ edate[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color: var(--text-muted);">No elections have been scheduled yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

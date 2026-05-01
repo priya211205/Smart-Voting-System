@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 2rem;">Polling Officer Dashboard</h2>
+    
+    <div class="grid">
+        <a href="/addcandidate" class="candidate-card" style="text-decoration: none; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--text);">Add Candidate</h3>
+            <p>Register a new candidate</p>
+        </a>
+        
+        <a href="/addvoter" class="candidate-card" style="text-decoration: none; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--text);">Add Voter</h3>
+            <p>Register a voter manually</p>
+        </a>
+        
+        <a href="/viewuser" class="candidate-card" style="text-decoration: none; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--text);">View Voters</h3>
+            <p>See all registered voters</p>
+        </a>
+        
+        <a href="/viewcan" class="candidate-card" style="text-decoration: none; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: var(--text);">View Candidates</h3>
+            <p>See all registered candidates</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

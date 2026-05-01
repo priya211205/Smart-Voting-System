@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+    <div style="color: var(--secondary); margin-bottom: 1rem;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+    </div>
+    
+    <h2 style="color: var(--text);">Registration Successful!</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+        Your details and facial data have been successfully captured and registered. 
+        Please wait for the Election Commission Agent (ECA) to approve your registration.
+    </p>
+    
+    <a href="/" class="btn">Return to Home</a>
+</div>
+{% endblock %}

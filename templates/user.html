@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 style="text-align: center; color: var(--primary); margin-bottom: 2rem;">Cast Your Vote</h2>
+    
+    <div class="alert" style="background-color: #D1FAE5; color: #065F46; border-color: #A7F3D0; text-align: center;">
+        <strong>Identity Verified!</strong> Please select your preferred candidate below. You can only vote once.
+    </div>
+
+    {% if data %}
+        <div class="grid">
+        {% for candidate in data %}
+            <div class="candidate-card">
+                <img src="{{ url_for('static', filename='uploads/' ~ candidate[4]) }}" alt="{{ candidate[1] }}" class="candidate-img" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                <h3>{{ candidate[1] }}</h3>
+                <p><strong>Party:</strong> {{ candidate[3] }}</p>
+                <p><strong>Area:</strong> {{ candidate[2] }}</p>
+                <a href="/user?cid={{ candidate[0] }}" class="btn" style="background-color: var(--secondary); margin-top: 1rem;">Vote for {{ candidate[1] }}</a>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align: center; color: var(--text-muted);">No candidates available in your area.</p>
+    {% endif %}
+</div>
+{% endblock %}

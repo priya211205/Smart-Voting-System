@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent E-Voting System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/" class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Smart E-Vote
+        </a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/register">Voter Registration</a>
+            <a href="/userlog">Voter Login</a>
+            <a href="/pooling">Officer Area</a>
+            <a href="/eca">ECA Portal</a>
+            <a href="/adminlog">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Intelligent E-Voting System. Secure, Transparent, and Reliable.</p>
+    </footer>
+</body>
+</html>

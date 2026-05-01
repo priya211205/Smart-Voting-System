@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto;">
+    <h2 style="text-align: center; color: var(--primary);">Add Candidate</h2>
+    
+    <form action="/candidate" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="name">Candidate Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="area">Constituency / Area</label>
+            <input type="text" id="area" name="area" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="pname">Party Name</label>
+            <input type="text" id="pname" name="pname" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="file">Candidate Photo / Symbol</label>
+            <input type="file" id="file" name="file" accept="image/*" required style="padding: 0.5rem; background: #fff;">
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%;">Register Candidate</button>
+    </form>
+</div>
+{% endblock %}

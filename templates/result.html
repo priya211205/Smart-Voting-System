@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 2rem;">Election Results</h2>
+    
+    <div class="alert" style="background-color: #DBEAFE; color: #1E40AF; border-color: #BFDBFE;">
+        Live standings of the current election. These results are secured by the blockchain and cannot be altered.
+    </div>
+
+    {% if data %}
+        <div class="grid">
+        {% for candidate in data %}
+            <div class="candidate-card" style="padding-bottom: 0;">
+                <img src="{{ url_for('static', filename='uploads/' ~ candidate[4]) }}" alt="{{ candidate[1] }}" class="candidate-img" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                <div style="padding: 1.5rem;">
+                    <h3 style="margin-top: 0;">{{ candidate[1] }}</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Party:</strong> {{ candidate[3] }}</p>
+                    <p style="margin-bottom: 1.5rem;"><strong>Area:</strong> {{ candidate[2] }}</p>
+                    
+                    <div style="background-color: #F3F4F6; padding: 1rem; border-radius: 8px; margin-top: auto;">
+                        <span style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Total Votes</span>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary); line-height: 1;">{{ candidate[5] }}</div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align: center; color: var(--text-muted); padding: 2rem;">No results available.</p>
+    {% endif %}
+</div>
+{% endblock %}

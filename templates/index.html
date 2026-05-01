@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 2.5rem; color: var(--primary);">Welcome to Smart E-Vote</h1>
+    <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+        A secure, transparent, and intelligent voting platform powered by facial recognition and blockchain technology.
+    </p>
+    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+        <a href="/register" class="btn">Register to Vote</a>
+        <a href="/userlog" class="btn btn-secondary">Login to Vote</a>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Current Candidates</h2>
+    
+    {% if data %}
+        <div class="grid">
+        {% for candidate in data %}
+            <div class="candidate-card">
+                <img src="{{ url_for('static', filename='uploads/' ~ candidate[4]) }}" alt="{{ candidate[1] }}" class="candidate-img" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                <h3>{{ candidate[1] }}</h3>
+                <p><strong>Party:</strong> {{ candidate[3] }}</p>
+                <p><strong>Area:</strong> {{ candidate[2] }}</p>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert" style="text-align: center;">
+            No candidates have been added yet. Wait for the election commission to update the candidate list.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
